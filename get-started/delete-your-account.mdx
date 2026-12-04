@@ -1,14 +1,14 @@
 ---
 title: Delete your account
-description: Permanently delete your Botpress account and all of its data.
+description: Delete your Botpress account and your last remaining workspace.
 ---
 
-You can delete your Botpress account yourself from the Dashboard. Deleting your account also deletes your last workspace, along with all of its data.
+You can delete your Botpress account yourself from the Dashboard. Deleting your account also deletes your last workspace.
 
 <Warning>
   Deleting your account is permanent and can't be undone:
 
-  - Your workspace, agents, conversations, Tables, files, and invoices are erased.
+  - Your last workspace is deleted, including its Desk agent and data. Anyone else in that workspace loses access to it.
   - Any active plan or subscription is canceled.
   - All your [Personal Access Tokens](/api-reference/authentication) are revoked.
   - You can't create a new Botpress account with the same email address.
@@ -21,9 +21,10 @@ Botpress only lets you delete your account once it's down to a single, empty wor
 - You're a member of only one workspace
 - You're the owner of that workspace
 - That workspace has no agents
+- Your workspaces have no public or unlisted integrations published to the Botpress Hub
 - There are no unpaid invoices
 
-The steps below walk you through each requirement.
+The steps below walk you through each requirement. To learn more about managing workspaces and agents, see [Configure your workspace](/get-started/configure-your-workspace).
 
 ### 1. Leave workspaces you don't own
 
@@ -66,6 +67,10 @@ If you own more than one workspace, delete all of them except one:
   </Step>
 </Steps>
 
+<Note>
+  A workspace with public or unlisted integrations can't be deleted. See [step 5](#5-transfer-your-published-integrations).
+</Note>
+
 ### 3. Delete the agents in your last workspace
 
 In your remaining workspace, delete every agent. This includes agents built in Studio and agents deployed with the [ADK](/adk).
@@ -79,6 +84,10 @@ In your remaining workspace, delete every agent. This includes agents built in S
 When you delete your account, Botpress attempts to charge any unpaid invoices to your payment method on file. If the charge fails, the deletion is blocked.
 
 If you have a failed payment, update your payment method in **<Icon icon="credit-card"/> Billing** before you continue.
+
+### 5. Transfer your published integrations
+
+If you've published public or unlisted integrations to the Botpress Hub, they must be transferred to another workspace before your workspace can be deleted. You can't do this from the Dashboard. Contact [Botpress support](https://botpress.com/support) to transfer them.
 
 ## Delete your account
 
@@ -99,17 +108,17 @@ Once your account meets the requirements above:
 You'll be signed out after a few seconds.
 
 <Tip>
-  If the **Delete Account** button is disabled, the message above it tells you what's still blocking the deletion.
+  If the **Delete Account** button is disabled, the message above it tells you how many extra workspaces or agents remain. This count includes workspaces you only need to leave. Ownership, unpaid invoices, and published integrations are checked only after you confirm. If one of them blocks the deletion, an error message tells you which.
 </Tip>
 
 ## FAQs
 
 <AccordionGroup>
   <Accordion title="Do I need to cancel my plan before deleting my account?">
-    No. Your plan is canceled automatically when your account is deleted. Any unpaid usage is charged before the cancellation.
+    No. Your plan is canceled automatically when your account is deleted. Before that, Botpress charges any unpaid invoices to your payment method on file.
   </Accordion>
   <Accordion title="Can I recover my account after deleting it?">
-    No. Your workspace, agents, and their data are permanently erased and can't be restored.
+    No. Account deletion can't be undone from the Dashboard.
   </Accordion>
   <Accordion title="Can I sign up again with the same email address?">
     No. Once an account is deleted, its email address can't be used to create a new Botpress account. If you plan to use Botpress again, consider deleting your agents and keeping your account instead.
@@ -118,6 +127,6 @@ You'll be signed out after a few seconds.
     Nothing. Workspaces you leave, and their agents, belong to their owners and aren't affected by your account deletion.
   </Accordion>
   <Accordion title="I've published an integration to the Botpress Hub. Can I still delete my account?">
-    Not until they're transferred. Public and unlisted integrations must be transferred to another workspace before their workspace can be deleted.
+    Not until it's transferred. Public and unlisted integrations must be transferred to another workspace before their workspace can be deleted. Contact [Botpress support](https://botpress.com/support) to transfer them.
   </Accordion>
 </AccordionGroup>
